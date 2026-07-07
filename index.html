@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday! 🌸</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <audio id="bgm" src="lagu.mp3" loop></audio>
+
+    <div id="page1" class="page active">
+        <div class="gift-box">🎁</div>
+        <h1>Selamat Ulang Tahun! 🎂</h1>
+        <p>Ada paket kejutan spesial yang dikirim khusus buat bintang utama bulan ini...</p>
+        <button class="btn" onclick="goToPage('page2', true)">Buka Kadonya</button>
+    </div>
+
+    <div id="page2" class="page relative-page">
+        <h1>Tunggu dulu... 🤔</h1>
+        <p>Beneran ini yang lagi ulang tahun kan? Anak manis yang umurnya nambah bulan ini?</p>
+        <div class="btn-group">
+            <button class="btn" onclick="goToPage('page3')">Iya dong, aku yang ultah!</button>
+            <button class="btn btn-no" id="btn-no">Bukan, salah server</button>
+        </div>
+    </div>
+
+    <div id="page3" class="page">
+        <h2>Make a Wish... ✨</h2>
+        <p>Katanya, harapan di bulan ulang tahun itu gampang banget terkabul lho.</p>
+        <p>Tutup mata sebentar, ucapin doa kamu, terus <b>ketuk hati ini 2 kali dengan cepat</b> buat ngirim doanya ke langit!</p>
+        <div class="heart-container" id="tap-area">
+            <div class="heart-pulse">❤️</div>
+        </div>
+    </div>
+
+    <div id="page4" class="page">
+        <h2>Waktunya Tiup Lilin! 🕯️</h2>
+        <p>Walaupun kita nggak lagi pegang kue beneran, kamu tetep harus tiup lilin virtual ini.</p>
+        <p>Coba tarik napas, lalu <b>tekan dan tahan</b> tombol di bawah selama 3 detik buat niup lilinnya!</p>
+        <button class="btn btn-hold" id="hold-btn">
+            <span id="hold-text">Tahan 3 Detik Buat Niup</span>
+        </button>
+    </div>
+
+    <div id="page5" class="page">
+        <h2>Cek Harapan Dulu 🕵️‍♀️</h2>
+        <p>Di umur yang baru ini, apa sih yang paling kamu pengenin?</p>
+        <div class="btn-group">
+            <button class="btn btn-alt" onclick="salahJawab('Astungkaraa Palingg Kerass! Tapi ada yang lebih penting dari ini 🥺')">Banyak uang</button>
+            <button class="btn btn-alt" onclick="salahJawab('Itu mah udah dari lahirr! Pilih yang lain 😘')">Makin cantik</button>
+            <button class="btn" onclick="goToPage('page6')">Bahagia terus 🌌</button>
+        </div>
+    </div>
+
+    <div id="page6" class="page">
+        <h2>Buka Pitanya... 🎀</h2>
+        <p>Amin buat semua doa-doanya! Sekarang kadonya udah bener-bener siap buat dibuka.</p>
+        <p>Tolong geser pitanya pelan-pelan sampai mentok ke kanan ya!</p>
+        <div class="slider-container">
+            <input type="range" min="1" max="100" value="1" class="love-slider" id="loveSlider">
+        </div>
+    </div>
+
+    <div id="page7" class="page">
+        <h2>Hampir Terbuka! 💌</h2>
+        <p>Sebelum kejutannya muncul, orang yang lagi ulang tahun dilarang cemberut.</p>
+        <p>Coba kasih lihat senyum yang paling manis dulu bulan ini... 😊</p>
+        <p>Nah, gitu dong! Kalau udah senyum manis, baru boleh klik tombol di bawah.</p>
+        <button class="btn" onclick="goToFinalPage()">Udah Senyum! 💖</button>
+    </div>
+
+    <div id="page8" class="page">
+        <div class="flower-frame">
+            <img id="slideshow" src="foto1.jpg" alt="Foto Kita">
+        </div>
+        <div class="final-text">
+            <h2>Happy Birthday Sayang! 🎉</h2>
+            <p>Selamat bertambah umur! Semoga hari ini, esok, dan seterusnya kamu selalu dikelilingi hal-hal baik.</p>
+            <p>Semoga Dilancarkan Semuanyaa <i>ASTUNGKARAA</i> paling kerass buatt bububbb, Semoga selalu diberikan kemudahan untuk semua perjalanannya sayanggg.</p>
+            <p>Semoga semua doa dan harapanmu tahun ini terwujud. Sehat selalu, makin dewasa, dan makin bersinar.</p>
+            <p><b>Selamat merayakan bulan bahagiamu! 💜</b></p>
+        </div>
+        <div class="floating-flowers">🌸 🌺 🌷 🌸 🌺</div>
+    </div>
+
+    <script>
+        const bgm = document.getElementById('bgm');
+        
+        function goToPage(pageId, playMusic = false) {
+            if (playMusic) {
+                bgm.play().catch(() => console.log("Menunggu interaksi user"));
+            }
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        // --- LEVEL 1: TOMBOL LIAR ---
+        const btnNo = document.getElementById('btn-no');
+        function kabur(e) {
+            e.preventDefault(); 
+            btnNo.style.position = 'fixed';
+            const maxX = window.innerWidth - btnNo.offsetWidth - 20;
+            const maxY = window.innerHeight - btnNo.offsetHeight - 20;
+            const randomX = Math.max(10, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(10, Math.floor(Math.random() * maxY));
+            btnNo.style.left = randomX + 'px';
+            btnNo.style.top = randomY + 'px';
+            btnNo.style.transform = 'none'; 
+        }
+        btnNo.addEventListener('touchstart', kabur, {passive: false});
+        btnNo.addEventListener('mouseover', kabur);
+
+        // --- LEVEL 2: DOUBLE TAP ---
+        const tapArea = document.getElementById('tap-area');
+        let lastTap = 0;
+        tapArea.addEventListener('touchstart', function(e) {
+            e.preventDefault(); 
+            let currentTime = new Date().getTime();
+            let tapLength = currentTime - lastTap;
+            if (tapLength < 500 && tapLength > 0) {
+                goToPage('page4');
+            }
+            lastTap = currentTime;
+        });
+        tapArea.addEventListener('dblclick', function() {
+            goToPage('page4');
+        });
+
+        // --- LEVEL 3: TAHAN TOMBOL 3 DETIK ---
+        const holdBtn = document.getElementById('hold-btn');
+        const holdText = document.getElementById('hold-text');
+        let holdTimer;
+        
+        function startHold(e) {
+            e.preventDefault();
+            holdBtn.classList.add('holding');
+            holdText.innerText = "Tahan terus tiup lilinnya... ⏳";
+            holdTimer = setTimeout(() => {
+                goToPage('page5');
+            }, 3000); // 3 Detik
+        }
+        
+        function endHold(e) {
+            e.preventDefault();
+            clearTimeout(holdTimer);
+            holdBtn.classList.remove('holding');
+            holdText.innerText = "Lilin belum mati, ulang 3 detik!";
+        }
+        
+        holdBtn.addEventListener('touchstart', startHold);
+        holdBtn.addEventListener('touchend', endHold);
+        holdBtn.addEventListener('mousedown', startHold);
+        holdBtn.addEventListener('mouseup', endHold);
+
+        // --- LEVEL 4: KUIS ---
+        function salahJawab(pesan) {
+            alert(pesan);
+        }
+
+        // --- LEVEL 5: SLIDER ---
+        const slider = document.getElementById('loveSlider');
+        slider.addEventListener('input', function() {
+            if (this.value >= 95) {
+                goToPage('page7');
+            }
+        });
+
+        // --- SLIDESHOW FOTO ---
+        const photos = ["foto1.jpg", "foto2.jpg", "foto3.jpg"]; 
+        let photoIndex = 0;
+
+        function goToFinalPage() {
+            goToPage('page8');
+            setInterval(() => {
+                photoIndex = (photoIndex + 1) % photos.length;
+                document.getElementById('slideshow').src = photos[photoIndex];
+            }, 4000); 
+        }
+    </script>
+</body>
+</html>
